@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>มีคนส่งมาขอโอกาส</title>
+<meta name="claude:search" content="เว็บง้อแฟนสไตล์น่ารัก มีอนิเมชั่นน้องแมว ซองจดหมายให้กดเปิด และปุ่มเลือกคำตอบ A cute apology web page with animated cats.">
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffe9ee;--card:#fffaf6;--ink:#2b1d22;--pink:#e4628a;--soft:#fbd0dc;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#2a1a22;--card:#3a2630;--ink:#fff0f4;--soft:#5a3546;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#2a1a22;--card:#3a2630;--ink:#fff0f4;--soft:#5a3546;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:Mali,"Sarabun",sans-serif;text-align:center}
+#app{min-height:100%;max-width:420px;margin:auto;padding:20px 16px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;overflow:hidden}
+h1{font-size:1.5rem;margin:0}p{margin:0;line-height:1.8}
+button{font:600 1.05rem Mali,sans-serif;border:0;border-radius:99px;padding:12px 22px;background:var(--pink);color:#fff;cursor:pointer}
+button.alt{background:var(--soft);color:var(--ink)}
+.stack{display:flex;flex-direction:column;gap:10px;width:100%}
+.tap{animation:blink 1.4s infinite}@keyframes blink{50%{opacity:.35}}
+.cat{width:200px;max-width:70vw;display:block}
+.bob{animation:bob 1.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}
+#stage{position:relative;width:100%;height:320px}
+.actor{position:absolute;bottom:20px;width:46%;transition:left 2.4s linear,transform .4s}
+.actor .cat{width:100%}
+.walk>svg{animation:bob .4s infinite}
+.shake>svg{animation:shake .4s 4}@keyframes shake{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.bubble{position:absolute;top:20px;background:var(--card);border-radius:20px;padding:8px 14px;font-weight:600;display:none;z-index:2}
+.drop{position:absolute;bottom:12px;width:16px;height:9px;border-radius:50%;background:#7cc4f5}
+.tear{animation:tear 1s ease-in infinite}@keyframes tear{to{transform:translateY(38px);opacity:0}}
+.env{position:relative;width:290px;max-width:100%;height:200px;background:var(--card);border:3px solid var(--pink);border-radius:14px;padding:0;color:var(--ink);overflow:hidden}
+.env:before{content:"";position:absolute;inset:0 0 40%;background:var(--soft);clip-path:polygon(0 0,100% 0,50% 100%)}
+.env .cat{position:absolute;width:110px;left:calc(50% - 55px);top:55px}
+.paper{background:var(--card);border-radius:18px;padding:12px 18px 24px;width:100%;animation:pop .6s}
+.paper .cat{width:120px;margin:auto}
+.letter{white-space:pre-line;text-align:left}
+.near{animation:near 2.5s ease-out both}@keyframes near{from{transform:scale(.3)}}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+// ใส่คำขอโทษตรงนี้ (ขึ้นบรรทัดใหม่ได้เลย)
+const LETTER = `เค้าขอโทดนะสำหรับวันนี้ ที่เค้าทำตัวไม่ดี ที่เค้าร้องไห้ไปตอนครูจอนก็เพราะว่าเราคิดว่าเราเป็นแฟนที่แย่ๆมากๆสำหรับคุณ เราพลาดเรื่องนี้มาบ่อยมากๆ เราไม่ได้ทะเลาะกันหนักๆมาก็หลายวันอยู่ แต่วันนี้เรากลับทำเราทะเลาะอีกแล้ว
+
+ตอนนี้คุณคงน้อยใจเราอยู่มากๆ เราเข้าใจคุณน่าว่าคุณก็ต้องการความใส่ใจจากเรา เราก็รู้ว่าเราควรที่จะใส่ใจคุณมากพอ เราผิดเรื่องนี้มานับไม่ถ้วนแล้ว เราเข้าใจเราดีว่าเราทำตัวไม่ดีเราไม่ดีจิงๆในเรื่องพวกนี้ เต้อไม่เก่งเลยในเรื่องความรัก เต้อขอโทด เต้อรู้สึกผิดมากเลยนะ
+
+วันนี้อ่ะเค้าก็แค่อยากที่จะเปลี่ยนโปรไฟล์กับพื้นหลัง แล้วเราก็จะมาบอกคุณทีเดียว แต่พอเราปายตอบคุณส่งคริปให้คุณคุยกับคุณเรื่องแซนตี้ เราก็ลืมที่จะบอกคุณ เราไม่ใส่ใจเอาเราขอโทด เราไม่ได้ไม่อยากบอกคุณเลยนะ เราไม่อยากให้คุณคิดแบบนี้เลย เราไม่เคยคิดที่จะไม่บอกคุณสักเรื่องเดียว เราบอกคุณทุกเรื่องทุกอย่าง รอบนี้เราลืมจิงๆนะ แล้วเราก็ปายปริ้นงานเลยลืมนึกเรื่องเปลี่ยนโปรไฟล์ไปเลย
+
+แต่ถึงเราจะอธิบายยางงายอธิบายไปขนาดไหน มันก็แทนความรู้สึกคุณไม่ได้ เราขอโทดจิงๆนะวันนี้เราก็ไม่รู้ทำมายเราลืมด้าย เรามึนจิงๆวันนี้ เราไม่อยากเป็นแบบนี้เลย เราก็ไม่อยากให้เราทะเลาะกันหรอก ถ้าเราไม่ลืมแล้งเรานึกได้เราคงบอกคุณ เราน่าจะบอกคุณตั้งแต่เปลี่ยนพื้นหลังไม่น่าคิดแบบนั้นเลยตั้งแต่แรก ทำมายเราแย่จาง จาด้ายม่ายต้องทาทะเลาะกานแบบนี้ ป่านนี้เราคงคุยกานแฮปปี้ๆไปแล้วถ้าเค้าไม่คิดแบบน้านทำแบบน้าน ถ้าเค้าไม่ลืมถ้าเค้านึกได้ ถ้าเค้าใส่ใจมากพอ
+
+ที่ผ่านมาเค้าพยายามปรับเรื่องนี้ตลอดเลย เค้ารู้ว่าเค้าอ่อนเรื่องนี้มากๆ เค้าพยายามปรับปรุงตัวแล้วก็ไม่ทำแบบนี้ตอนเราทะเลาะกันเรื่องนี้ เราสัญญากับคุณ เราพยายามปรับปรุงแล้วเจงๆนะ วันนี้เราพลาดเองจิงๆ เราขอโทด เราไม่น่าำแบบนี้เลย เราก็ไม่อยากให้เราทะเลาะกันแบบนี้อีกเลย
+
+เราขอโทดได้มั้ย เราขอโอกาสปรับปรุงตัวอีกสักรอบได้มั้ย เราจะใส่ใจคุณมากกว่านี้ มีอะไรเราก็บอกคุณทุกเรื่องตลอดเลย เราพร้อมบอกคุณทุกเรื่อง ไม่ต้องกังวลว่าเราจะไม่อยากบอกคุณ หรือคุณจะต้องมาคอยเช็กเองว่าเราทำอะไรเหมือนครั้งนี้แล้ว
+
+เค้าสำนึกผิดมากๆเลย เราผิดไปแล้ว เราไม่รู้จาทำยางงาบแล้ว คุณคงผิดหวังกับเรามากๆ เราขอโทดได้มั้ย ให้โอกาสให้เราปรับปรุงอีกสักรอบได้มั้ย เค้าขอโทด`;
+
+const G='#a9a7b3', W='#ffffff';
+function cat(color,mood='beg',arms='down'){
+  const L='#5b4350', s=`stroke="${L}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"`;
+  const line=d=>`<path d="${d}" fill="none" ${s}/>`;
+  const paw=d=>`<path d="${d}" fill="none" stroke="${L}" stroke-width="24" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${color}" stroke-width="16" stroke-linecap="round"/>`;
+  const eye=x=>mood==='happy'?line(`M${x-11} 92q11-14 22 0`)
+    :mood==='pout'?line(`M${x-11} 88h22`)
+    :`<circle cx="${x}" cy="90" r="12" fill="${L}"/><circle cx="${x+4}" cy="85" r="5" fill="#fff"/><circle cx="${x-4}" cy="94" r="2.5" fill="#fff"/>`;
+  const sad=mood==='sad'||mood==='cry'||mood==='beg';
+  const tears=mood==='sad'||mood==='cry'?[68,132].map(x=>`<g class="tear"><ellipse cx="${x}" cy="110" rx="${mood==='cry'?9:5}" ry="${mood==='cry'?14:9}" fill="#7cc4f5"/></g>`+(mood==='cry'?`<path d="M${x} 104v50" stroke="#7cc4f5" stroke-width="9" stroke-linecap="round" opacity=".7"/>`:'')).join(''):'';
+  const A={down:paw('M75 162v30')+paw('M125 162v30'),
+    cross:paw('M62 158L125 176')+paw('M138 158L75 176'),
+    raise:paw('M75 162v30')+paw('M140 160L172 118'),
+    push:paw('M75 162v30')+paw('M66 155L14 145'),
+    knees:`<circle cx="70" cy="187" r="22" fill="${color}" ${s}/><circle cx="130" cy="187" r="22" fill="${color}" ${s}/>`+paw('M55 160Q75 190 112 180')+paw('M145 160Q125 190 92 192')};
+  return `<svg class="cat" viewBox="0 0 200 220" aria-hidden="true">
+  <path d="M145 190q50 0 38-55" fill="none" stroke="${L}" stroke-width="22" stroke-linecap="round"/><path d="M145 190q50 0 38-55" fill="none" stroke="${color}" stroke-width="14" stroke-linecap="round"/>
+  <ellipse cx="100" cy="170" rx="55" ry="42" fill="${color}" ${s}/>
+  <path d="M38 75L42 14L84 40Q100 36 116 40L158 14L162 75Q180 140 100 142Q20 140 38 75Z" fill="${color}" ${s}/>
+  <path d="M50 30l3 22 18-10zM150 30l-3 22-18-10z" fill="#f7a8bd"/>
+  ${eye(70)}${eye(130)}
+  <ellipse cx="50" cy="112" rx="12" ry="7" fill="#f7a8bd"/><ellipse cx="150" cy="112" rx="12" ry="7" fill="#f7a8bd"/>
+  ${line(mood==='happy'?'M86 108q7 12 14 0q7 12 14 0':sad?'M88 120q12-12 24 0':'M90 118q10-7 20 0')}
+  ${sad?line('M55 72l24-8M145 72l-24-8'):mood==='pout'?line('M55 70l24 8M145 70l-24 8'):''}
+  ${A[arms]}${tears}</svg>`;
+}
+
+const app=document.getElementById('app');
+let timers=[];
+const wait=(ms,f)=>timers.push(setTimeout(f,ms));
+function show(html){timers.forEach(clearTimeout);timers=[];app.innerHTML=html;scrollTo(0,0)}
+const btn=(t,f,c='')=>`<button class="${c}" onclick="${f}()">${t}</button>`;
+
+function start(){show(`<div class="bob">${cat(W,'beg')}</div><h1>มีคนส่งมาขอโอกาส</h1><button class="tap" style="background:none;color:var(--ink)" onclick="story()">แตะเพื่อไปต่อ</button>`)}
+
+function story(){
+  show(`<div id="stage"><div class="bubble" id="bw" style="right:0">ไม่ ไม่ยุ่ง</div><div class="bubble" id="bg" style="left:8%">เค้าขอโทด</div>
+  <div class="actor" id="w" style="left:54%"></div><div class="actor walk" id="g" style="left:-50%"></div></div><div id="next" style="min-height:50px"></div>`);
+  const $=id=>document.getElementById(id), g=$('g'), w=$('w');
+  const set=(el,...a)=>el.innerHTML=cat(...a);
+  set(w,W,'pout','cross');set(g,G,'sad');
+  g.style.transform='rotate(8deg)';
+  wait(100,()=>g.style.left='8%');
+  wait(2600,()=>{g.classList.remove('walk');g.style.transform='';set(g,G,'beg','raise');g.style.left='16%'});
+  wait(4000,()=>{g.style.left='8%';$('bg').style.display='block'});
+  wait(5800,()=>{set(w,W,'pout','push');g.style.transition='left .4s';g.style.left='-4%';$('bg').style.display='none'});
+  wait(6600,()=>{set(w,W,'pout','cross');w.classList.add('shake');$('bw').style.display='block'});
+  wait(8600,()=>{set(g,G,'sad');g.style.transform='rotate(-10deg) translateY(10px)'});
+  wait(9600,()=>{g.style.transition='left 3.5s linear';g.classList.add('walk');g.style.left='-55%';
+    for(let i=0;i<5;i++)wait(i*500,()=>$('stage').insertAdjacentHTML('beforeend',`<i class="drop" style="left:${24-i*7}%"></i>`))});
+  wait(12800,()=>$('next').innerHTML=btn('ไปต่อ','envelope'));
+}
+
+function envelope(){show(`<h1>มีจดหมายถึงคุน</h1><button class="env bob" onclick="letter()" aria-label="เปิดจดหมาย">${cat(G,'sad')}</button><p class="tap">กดเปิด</p>`)}
+
+function letter(){
+  show(`<div class="paper">${cat(G,'cry','knees')}<p class="letter" id="t"></p></div>${btn('อ่านจบแล้ว','ask')}`);
+  document.getElementById('t').textContent=LETTER;
+}
+
+function ask(){show(`<div class="near">${cat(G,'sad')}</div>
+<p>อ่านจบแล้วใช่มั้ย เค้าเป็นคนส่งจดหมายนี้มาเอง เค้าแค่อยากขอโอกาสปรับปรุงตัวกับคุน เค้าสำนึกผิดมากๆเลย เค้าอยากปรับปรุงให้ดีกว่านี้ ให้โอกาสเค้าปรับปรุงตัวอีกสักรอบได้มั้ย</p>
+<div class="stack">${btn('ให้โอกาส','forgive')}${btn('เดี๋ยวเราคุยกันนะ','talk','alt')}${btn('เค้าไม่อยากให้อภัยคุณแล้ว','no','alt')}</div>`)}
+
+function forgive(){show(`${cat(G,'beg')}<h1>จิงหรอ</h1>${btn('จิง','yay')}${btn('ขอคิดอีกที','ask','alt')}`)}
+function yay(){show(`<div class="bob" style="display:flex;justify-content:center">${cat(W,'happy')}${cat(G,'happy')}</div><p style="font-size:2rem">💗 💕 💗</p><h1>เย้เย้เย้ งั้นเราดีกานนะ</h1>${btn('เสร็จสิ้น','start')}`)}
+function talk(){show(`${cat(G,'beg')}<h1>ได้สิ</h1><p>เค้าขอโทดจิงๆนะเรารู้สึกผิดมากจิงๆถึงทำเว็บมาง้ออ่ะ</p>${btn('เสร็จสิ้น','start')}`)}
+function no(){show(`${cat(G,'cry','knees')}<h1>โอเคนะ ขอบคุณที่บอกกัน</h1><p>เราขอโทดนะ</p>${btn('เสร็จสิ้น','start')}`)}
+start();
+</script>
+</body>
+</html>
